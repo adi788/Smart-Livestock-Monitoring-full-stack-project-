@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard - TwinTera 360</title>
+<link rel="stylesheet" href="dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h2>TwinTera 360</h2>
+    <ul>
+      <li>Dashboard</li>
+      <li>Livestock</li>
+      <li>Water</li>
+      <li>Environment</li>
+      <li>Hygiene</li>
+      <li>Reports</li>
+      <li>Settings</li>
+      <li onclick="logout()">Logout</li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="topbar">
+      <h3>Farm Control Panel</h3>
+      <span id="clock"></span>
+    </div>
+
+    <div class="cards">
+      <div class="card" id="tempCard">🌡 Temp: <span id="temp"></span>°C</div>
+      <div class="card" id="humidityCard">💧 Humidity: <span id="humidity"></span>%</div>
+      <div class="card" id="waterCard">🚰 Water: <span id="water"></span>%</div>
+      <div class="card" id="feedCard">🌾 Feed: <span id="feed"></span>%</div>
+      <div class="card" id="hygieneCard">🧼 Hygiene: <span id="hygiene"></span>%</div>
+      <div class="card" id="livestockCard">🐄 Livestock: <span id="livestock"></span></div>
+    </div>
+
+    <canvas id="tempChart"></canvas>
+
+    <div class="controls">
+      <button onclick="showAlert()">Start Cleaning</button>
+      <button onclick="showAlert()">Activate Irrigation</button>
+      <button onclick="showAlert()">Adjust Temperature</button>
+      <button onclick="showAlert()">Dispense Feed</button>
+    </div>
+
+  </main>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

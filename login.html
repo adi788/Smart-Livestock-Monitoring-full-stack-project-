@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - TwinTera 360</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Login to TwinTera 360</h2>
+  <form onsubmit="redirectDashboard(event)">
+    <input type="email" placeholder="Email" required><br><br>
+    <input type="password" placeholder="Password" required><br><br>
+
+    <select required>
+      <option value="">Select Role</option>
+      <option>Admin</option>
+      <option>Farm Owner</option>
+      <option>Worker</option>
+    </select><br><br>
+
+    <button class="btn">Login</button>
+  </form>
+</div>
+
+<script>
+function redirectDashboard(e){
+  e.preventDefault();
+  window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

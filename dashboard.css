@@ -1,0 +1,49 @@
+body { margin:0; font-family:Poppins; }
+
+.dashboard { display:flex; }
+
+.sidebar {
+  width:220px;
+  background:#001F3F;
+  color:white;
+  height:100vh;
+  padding:20px;
+}
+
+.sidebar ul { list-style:none; padding:0; }
+.sidebar li { margin:15px 0; cursor:pointer; }
+
+.main-content {
+  flex:1;
+  padding:20px;
+  background:#f4f7f9;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap:15px;
+  margin:20px 0;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.controls button {
+  margin:10px;
+  padding:10px 20px;
+  background:#1ABC9C;
+  border:none;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
