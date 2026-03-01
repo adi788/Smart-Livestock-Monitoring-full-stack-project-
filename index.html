@@ -1,102 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Livestock Farm Dashboard</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Twin Livestock Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div id="loadingScreen">Connecting to farm system...</div>
+<body class="home-page">
+<div class="site-shell">
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo brand-with-pig">
+        <span class="pig-logo" aria-hidden="true">
+          <svg class="pig-svg" viewBox="0 0 180 140">
+            <ellipse cx="90" cy="75" rx="58" ry="46" class="pig-face"></ellipse>
+            <polygon points="42,45 60,18 72,48" class="pig-ear pig-ear-left"></polygon>
+            <polygon points="108,48 120,18 138,45" class="pig-ear pig-ear-right"></polygon>
+            <circle cx="72" cy="68" r="7" class="pig-eye-white"></circle>
+            <circle cx="108" cy="68" r="7" class="pig-eye-white"></circle>
+            <circle cx="72" cy="68" r="3" class="pig-eye"></circle>
+            <circle cx="108" cy="68" r="3" class="pig-eye"></circle>
+            <ellipse cx="90" cy="92" rx="24" ry="16" class="pig-snout"></ellipse>
+            <ellipse cx="82" cy="92" rx="4" ry="6" class="pig-nostril"></ellipse>
+            <ellipse cx="98" cy="92" rx="4" ry="6" class="pig-nostril"></ellipse>
+            <path d="M147 84 C165 80, 168 95, 154 100" class="pig-tail"></path>
+          </svg>
+        </span>
+        <span>Digital Twin Livestock Monitoring</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="feature.html">Features</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" class="btn btn-primary">Login</a></li>
+      </ul>
+    </div>
+   
+  </header>
 
-    <header class="topbar">
-        <div class="brand">
-            <div class="pig-logo" aria-hidden="true">
-                <svg class="pig-svg" viewBox="0 0 180 140">
-                    <ellipse cx="90" cy="75" rx="58" ry="46" class="pig-face"></ellipse>
-                    <polygon points="42,45 60,18 72,48" class="pig-ear pig-ear-left"></polygon>
-                    <polygon points="108,48 120,18 138,45" class="pig-ear pig-ear-right"></polygon>
-                    <circle cx="72" cy="68" r="7" class="pig-eye-white"></circle>
-                    <circle cx="108" cy="68" r="7" class="pig-eye-white"></circle>
-                    <circle cx="72" cy="68" r="3" class="pig-eye"></circle>
-                    <circle cx="108" cy="68" r="3" class="pig-eye"></circle>
-                    <ellipse cx="90" cy="92" rx="24" ry="16" class="pig-snout"></ellipse>
-                    <ellipse cx="82" cy="92" rx="4" ry="6" class="pig-nostril"></ellipse>
-                    <ellipse cx="98" cy="92" rx="4" ry="6" class="pig-nostril"></ellipse>
-                    <path d="M147 84 C165 80, 168 95, 154 100" class="pig-tail"></path>
-                </svg>
-            </div>
-            <div>
-                <h1>Smart Farm Control</h1>
-                <p class="subhead">Digital Twin Livestock Monitoring</p>
-            </div>
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="container panel">
+        <h1>Complete Digital Intelligence for Smart Livestock Farming</h1>
+        <p>Digital Twin Livestock Monitoring transforms traditional farms into connected, measurable, and optimized operations with live environment visibility and automation-ready controls.</p>
+        <div class="hero-actions">
+          <a href="dashboard.html" class="btn btn-primary">Explore System</a>
+          <a href="about.html" class="btn btn-secondary">Learn More</a>
         </div>
-        <div class="mqtt-status offline" id="mqttStatus">Offline</div>
-    </header>
+      </div>
+    </section>
 
-    <main class="main-content">
-        <section style="margin-top:16px;">
-    <button id="ledButton" class="led-btn">Turn ON Farm Lights</button>
-        </section>
-        <section class="hero">
-            <h2>Live Barn Conditions</h2>
-            <p>Track environment, utilities, and automation in one clean control panel.</p>
-        </section>
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Modern Farming Challenges</h2>
+        <div class="card-grid">
+          <article class="card"><p>Lack of real-time monitoring creates delayed responses.</p></article>
+          <article class="card"><p>Water and feed resources are often overused without precise controls.</p></article>
+          <article class="card"><p>Manual hygiene and condition checks reduce operational consistency.</p></article>
+        </div>
+      </div>
+    </section>
 
-        <section class="dashboard">
-            <div class="card safe">
-                <h3>Temperature</h3>
-                <p class="value" id="temperature">-- C</p>
-            </div>
-            <div class="card safe">
-                <h3>Ammonia</h3>
-                <p class="value" id="ammonia">-- ppm</p>
-            </div>
-            <div class="card safe">
-                <h3>Load</h3>
-                <p class="value" id="load">-- kg</p>
-            </div>
-            <div class="card info">
-                <h3>Energy</h3>
-                <p class="value" id="energy">-- kWh</p>
-            </div>
-            <div class="card info">
-                <h3>Heater</h3>
-                <p class="value" id="heaterStatus">OFF</p>
-            </div>
-            <div class="card info">
-                <h3>Pump</h3>
-                <p class="value" id="pumpStatus">OFF</p>
-            </div>
-            <div class="card info">
-                <h3>Last Updated</h3>
-                <p class="value" id="lastUpdated">No data yet</p>
-            </div>
-        </section>
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Our Digital Twin Solution</h2>
+        <div class="card-grid">
+          <article class="card"><p>IoT-based monitoring from multiple farm zones.</p></article>
+          <article class="card"><p>Real-time digital representation of barn conditions.</p></article>
+          <article class="card"><p>Automated system feedback for safer and efficient livestock care.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <section>
-            <div id="alertBox" class="alert safe">All systems normal</div>
-        </section>
-
-        <section class="farm-layout">
-            <div class="farm-block">Barn Zone <span class="status-dot safe"></span></div>
-            <div class="farm-block">Water Line <span class="status-dot safe"></span></div>
-            <div class="farm-block">Feed Storage <span class="status-dot warning"></span></div>
-            <div class="farm-block">Control Room <span class="status-dot safe"></span></div>
-            <div class="farm-block">Power Unit <span class="status-dot safe"></span></div>
-        </section>
-    </main>
-
-    <footer>
-        Digital Twin Smart Livestock System
-        <br>
-        Mini Project Team 3 | 2026
-    </footer>
-
-    <script src="app.js"></script>
+  <footer>
+    <p>2026 Digital Twin Livestock Monitoring | Smart Livestock Management System</p>
+  </footer>
+</div>
 </body>
 </html>
